@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plantify — Магазин кімнатних рослин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <nav class="nav" aria-label="Головна навігація">
+        <ul class="nav__list" id="nav-list">
+          <li><a href="#featured" class="nav__link">Каталог</a></li>
+          <li><a href="#arrivals" class="nav__link">Новинки</a></li>
+          <li><a href="#stands" class="nav__link">Кашпо</a></li>
+          <li><a href="#visit" class="nav__link">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <a href="#top" class="logo" aria-label="Plantify на головну">
+        <span class="logo__icon" aria-hidden="true">🌿</span>
+        <span class="logo__text">Plantify</span>
+      </a>
+
+      <div class="header__actions">
+        <a href="#search-section" class="icon-btn" aria-label="Пошук по каталогу">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+        <a href="#shipping" class="icon-btn" aria-label="Умови доставки">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+        <a href="#featured" class="icon-btn" aria-label="Кошик замовлень">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </a>
+        <button class="burger" id="burger-btn" type="button" aria-label="Відкрити меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <h1 class="hero__title">Щастя розквітає зсередини</h1>
+          <p class="hero__subtitle">
+            Наше середовище — це відображення нашого внутрішнього світу.
+            Наповніть свій дім живими рослинами, які дарують затишок і свіжість щодня.
+          </p>
+          <div class="hero__cta">
+            <a href="#featured" class="btn btn--white">Обрати рослину</a>
+            <a href="#arrivals" class="hero__link">Дивитись колекцію →</a>
+          </div>
+        </div>
+
+        <div class="hero__gallery">
+          <div class="hero__left-col">
+            <article class="hero-card hero-card--small">
+              <span class="badge">Новинка</span>
+              <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=500&q=80" alt="Зелена кімнатна рослина в білому керамічному горщику">
+            </article>
+            <article class="hero-card hero-card--small">
+              <span class="badge">Популярне</span>
+              <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=500&q=80" alt="Квітучий кактус у мінімалістичному білому кашпо">
+            </article>
+          </div>
+
+          <article class="hero-card hero-card--large">
+            <span class="badge">Хіт сезону</span>
+            <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80" alt="Букет свіжих весняних тюльпанів у скляній вазі">
+            <div class="hero-card__overlay">
+              <h2 class="hero-card__title">Ніжність тюльпанів</h2>
+              <p class="hero-card__desc">
+                Свіжі сезонні композиції та невибагливі горщикові квіти для робочого столу й вітальні.
+              </p>
+              <a href="#arrivals" class="btn btn--outline-white">Детальніше</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED + ВКЛАДКИ КАТЕГОРІЙ (JS #1) ================= -->
+    <section class="section featured" id="featured">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Популярні рослини</h2>
+          <a href="#arrivals" class="section__more">Дивитись усі</a>
+        </div>
+
+        <!-- Вкладки категорій рослин (інтерактивний елемент №1) -->
+        <div class="tabs" role="tablist" aria-label="Категорії кімнатних рослин">
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-category="all">Усі рослини</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-category="indoor">Для дому</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-category="pet-friendly">Безпечні для тварин</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-category="succulents">Сукуленти та пальми</button>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+          <!-- Картка 1 -->
+          <article class="product-card" data-category="indoor">
+            <div class="product-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=500&q=80" alt="Пеперомія Гіні у темному матовому горщику">
+            </div>
+            <div class="product-card__top">
+              <h3 class="product-card__name">Пеперомія Гіні</h3>
+              <span class="product-card__price">450 ₴</span>
+            </div>
+            <p class="product-card__tag">Для дому • Невибаглива</p>
+            <div class="product-card__bottom">
+              <div class="swatches" aria-label="Кольори горщика">
+                <span class="swatch swatch--dark"></span>
+                <span class="swatch swatch--sand"></span>
+                <span class="swatch swatch--terracotta"></span>
+              </div>
+              <button class="btn btn--primary btn--sm" type="button">Купити</button>
+            </div>
+          </article>
+
+          <!-- Картка 2 -->
+          <article class="product-card" data-category="pet-friendly">
+            <div class="product-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1593691509543-c55fb32d8de5?auto=format&fit=crop&w=500&q=80" alt="Папороть Пташине гніздо у світлому керамічному кашпо">
+            </div>
+            <div class="product-card__top">
+              <h3 class="product-card__name">Папороть Аспленіум</h3>
+              <span class="product-card__price">380 ₴</span>
+            </div>
+            <p class="product-card__tag">Безпечна для тварин</p>
+            <div class="product-card__bottom">
+              <div class="swatches" aria-label="Кольори горщика">
+                <span class="swatch swatch--sand"></span>
+                <span class="swatch swatch--dark"></span>
+                <span class="swatch swatch--sage"></span>
+              </div>
+              <button class="btn btn--outline btn--sm" type="button">Купити</button>
+            </div>
+          </article>
+
+          <!-- Картка 3 -->
+          <article class="product-card" data-category="succulents">
+            <div class="product-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=500&q=80" alt="Велика пальма Арека у теракотовому горщику">
+            </div>
+            <div class="product-card__top">
+              <h3 class="product-card__name">Пальма Арека</h3>
+              <span class="product-card__price">620 ₴</span>
+            </div>
+            <p class="product-card__tag">Сукуленти та пальми</p>
+            <div class="product-card__bottom">
+              <div class="swatches" aria-label="Кольори горщика">
+                <span class="swatch swatch--terracotta"></span>
+                <span class="swatch swatch--dark"></span>
+                <span class="swatch swatch--sand"></span>
+              </div>
+              <button class="btn btn--outline btn--sm" type="button">Купити</button>
+            </div>
+          </article>
+
+          <!-- Картка 4 -->
+          <article class="product-card" data-category="pet-friendly">
+            <div class="product-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=500&q=80" alt="Набір кімнатних рослин у білих керамічних горщиках">
+            </div>
+            <div class="product-card__top">
+              <h3 class="product-card__name">Набір «Друзі улюбленців»</h3>
+              <span class="product-card__price">790 ₴</span>
+            </div>
+            <p class="product-card__tag">Безпечна для тварин</p>
+            <div class="product-card__bottom">
+              <div class="swatches" aria-label="Кольори горщика">
+                <span class="swatch swatch--sand"></span>
+                <span class="swatch swatch--terracotta"></span>
+                <span class="swatch swatch--sage"></span>
+              </div>
+              <button class="btn btn--outline btn--sm" type="button">Купити</button>
+            </div>
+          </article>
+
+          <!-- Картка 5 -->
+          <article class="product-card" data-category="indoor">
+            <div class="product-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=500&q=80" alt="Монстера Деліціоза з різьбленим листям">
+            </div>
+            <div class="product-card__top">
+              <h3 class="product-card__name">Монстера Деліціоза</h3>
+              <span class="product-card__price">680 ₴</span>
+            </div>
+            <p class="product-card__tag">Для дому • Очищує повітря</p>
+            <div class="product-card__bottom">
+              <div class="swatches" aria-label="Кольори горщика">
+                <span class="swatch swatch--dark"></span>
+                <span class="swatch swatch--sage"></span>
+                <span class="swatch swatch--sand"></span>
+              </div>
+              <button class="btn btn--outline btn--sm" type="button">Купити</button>
+            </div>
+          </article>
+
+          <!-- Картка 6 -->
+          <article class="product-card" data-category="succulents">
+            <div class="product-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=500&q=80" alt="Ехеверія кам'яна троянда у світлому горщику">
+            </div>
+            <div class="product-card__top">
+              <h3 class="product-card__name">Ехеверія Мікс</h3>
+              <span class="product-card__price">290 ₴</span>
+            </div>
+            <p class="product-card__tag">Сукуленти та пальми</p>
+            <div class="product-card__bottom">
+              <div class="swatches" aria-label="Кольори горщика">
+                <span class="swatch swatch--sand"></span>
+                <span class="swatch swatch--terracotta"></span>
+                <span class="swatch swatch--dark"></span>
+              </div>
+              <button class="btn btn--outline btn--sm" type="button">Купити</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEARCH BAR ================= -->
+    <section class="search-strip" id="search-section">
+      <div class="container">
+        <form class="search-bar" action="#featured">
+          <span class="search-bar__filter" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+            </svg>
+          </span>
+          <label class="visually-hidden" for="plant-search">Пошук квітів та рослин</label>
+          <input class="search-bar__input" id="plant-search" type="search" placeholder="Пошук квітів, сукулентів або кашпо...">
+          <button class="search-bar__btn" type="submit" aria-label="Знайти">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= COLORFUL NEW ARRIVALS ================= -->
+    <section class="section arrivals" id="arrivals">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Яскраві новинки</h2>
+          <a href="#featured" class="section__more">Дивитись усі</a>
+        </div>
+
+        <div class="arrivals-grid">
+          <article class="arrival-card is-featured">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80" alt="Сині лілії на темному фоні">
+            <div class="arrival-card__caption">
+              <h3>Блакитна лілія</h3>
+              <span>Детальніше →</span>
+            </div>
+          </article>
+
+          <article class="arrival-card">
+            <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=600&q=80" alt="Ніжні світлі іриси у вечірньому освітленні">
+            <div class="arrival-card__caption">
+              <h3>Сріблястий ірис</h3>
+              <span>Детальніше →</span>
+            </div>
+          </article>
+
+          <article class="arrival-card">
+            <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80" alt="Фіолетові польові квіти великим планом">
+            <div class="arrival-card__caption">
+              <h3>Лавандова орхідея</h3>
+              <span>Детальніше →</span>
+            </div>
+          </article>
+
+          <article class="arrival-card">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Яскраво-червона жоржина на темному фоні">
+            <div class="arrival-card__caption">
+              <h3>Багряна жоржина</h3>
+              <span>Детальніше →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PLANT STANDS ================= -->
+    <section class="section stands" id="stands">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Підставки та кашпо</h2>
+          <a href="#featured" class="section__more">Більше →</a>
+        </div>
+
+        <div class="stands-grid">
+          <article class="stand-card">
+            <img src="https://images.unsplash.com/photo-1525498128493-380d1990a112?auto=format&fit=crop&w=600&q=80" alt="Підвісне плетене кашпо макраме з білим горщиком">
+          </article>
+
+          <article class="stand-card">
+            <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=600&q=80" alt="Теракотовий горщик у підвісному тримачі ручної роботи">
+          </article>
+
+          <article class="stand-card">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80" alt="Набір садових гачків та аксесуарів для кріплення кашпо">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FREE SHIPPING BANNER ================= -->
+    <section class="section shipping" id="shipping">
+      <div class="container">
+        <div class="shipping-banner">
+          <div class="shipping-banner__content">
+            <h2 class="shipping-banner__title">Безкоштовна доставка</h2>
+            <p class="shipping-banner__text">
+              Дбайливо пакуємо та доставляємо рослини по місту у спеціальних термобоксах при замовленні від 800 ₴.
+            </p>
+            <ul class="shipping-banner__contacts">
+              <li>📞 +38 (067) 450-12-89</li>
+              <li>✉️ hello@plantify.ua</li>
+            </ul>
+          </div>
+          <div class="shipping-banner__media">
+            <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=800&q=80" alt="Мінімалістичні скляні вази зі свіжими квітами на світлому столі">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER / VISIT US ================= -->
+  <footer class="footer" id="visit">
+    <div class="container footer__inner">
+      <div class="visit-card">
+        <span class="visit-card__badge">Шоурум</span>
+        <h2 class="visit-card__title">Завітайте до нас</h2>
+        <p class="visit-card__address">м. Черкаси, бул. Шевченка, 245</p>
+        <p class="visit-card__hours">Пн – Сб: 09:00 – 19:00<br>Нд: 10:00 – 17:00</p>
+        <p class="visit-card__phone">Тел.: +38 (067) 450-12-89</p>
+        <a href="#top" class="btn btn--primary">Прокласти маршрут</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Кнопка «вгору», що з'являється під час прокручування (JS #2) -->
+  <button class="scroll-top" id="scroll-top-btn" type="button" aria-label="Повернутися вгору" title="Вгору">
+    ↑
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
